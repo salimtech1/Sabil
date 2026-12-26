@@ -1,4 +1,4 @@
-// A regression test for a returning visitor who already cached v1.
+// A regression test for a returning visitor who already cached v2.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
@@ -9,8 +9,8 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
-const prior=mkdtempSync(join(tmpdir(),'sabil-v1-'));
-const archive=execFileSync('git',['-C',root,'archive','e04f879966932abaec686a256b6c4ed8abf612f9'],{maxBuffer:20*1024*1024});
+const prior=mkdtempSync(join(tmpdir(),'sabil-v2-'));
+const archive=execFileSync('git',['-C',root,'archive','731b7f5410eee61be808c8adadb9c6a19e3f7dca'],{maxBuffer:20*1024*1024});
 execFileSync('tar',['-x','-C',prior],{input:archive});
 let version=prior;
 const types={'.js':'text/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ttf':'font/ttf','.webmanifest':'application/manifest+json'};
@@ -28,7 +28,7 @@ try{
  const context=await browser.newContext({colorScheme:'light'});
  const p=await context.newPage();
  await p.goto(base+'/#home');
- await p.getByRole('heading',{name:'A path to understanding.'}).waitFor();
+ await p.getByRole('heading',{name:'Your first steps.'}).waitFor();
  await p.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
  await p.getByRole('link',{name:'Begin learning'}).click();
  await p.getByRole('button',{name:'Mark as read'}).click();
@@ -44,8 +44,10 @@ try{
  await p.getByRole('heading',{name:'Your first steps.'}).waitFor();
  assert.equal(await p.getByRole('progressbar').getAttribute('aria-valuenow'),'1');
  assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
- assert.ok(await p.evaluate(async()=>!(await caches.keys()).includes('sabil-v1-20261226')&&(await caches.keys()).includes('sabil-v2-20261226')));
+ assert.ok(await p.evaluate(async()=>!(await caches.keys()).includes('sabil-v2-20261226')&&(await caches.keys()).includes('sabil-v3-20261226')));
+ await p.goto(base+'/#guide/salah');await p.getByRole('button',{name:'Step 8',exact:true}).click();await p.locator('figure.step-image.detailed svg[role=img]').waitFor();
+ await p.goto(base+'/#home');await p.getByRole('progressbar').waitFor();
  await context.setOffline(true);await p.reload();await p.getByRole('heading',{name:'Your first steps.'}).waitFor();
  assert.equal(await p.getByRole('progressbar').getAttribute('aria-valuenow'),'1');
- console.log('PASS: existing v1 profile updated to v2, dark theme and lesson progress retained, new design works offline.');
+ console.log('PASS: existing v2 profile updated to v3, dark theme and lesson progress retained, new design works offline.');
 }finally{await browser.close();server.close();rmSync(prior,{recursive:true,force:true})}

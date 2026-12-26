@@ -6,7 +6,7 @@ A path to understanding. Sabil is a free, mobile-first companion for people lear
 
 ## Preview
 
-[Desktop preview](docs/desktop.png) · [Dark theme](docs/dark-desktop.png) · [Mobile learning path](docs/mobile-journey.png) · [Wudu guide](docs/mobile-guide-wudu.png)
+[Desktop preview](docs/desktop.png) · [Dark theme](docs/dark-desktop.png) · [Mobile learning path](docs/mobile-journey.png) · [Wudu guide](docs/mobile-guide-wudu.png) · [Salah illustrated sitting guide](docs/salah-final-sitting.png)
 
 <p><img src="docs/mobile-home.png" alt="Sabil mobile homepage" width="250"> <img src="docs/mobile-guide-wudu.png" alt="Illustrated wudu guide" width="250"> <img src="docs/mobile-duas.png" alt="Arabic duas and meanings" width="250"></p>
 
@@ -41,7 +41,7 @@ Open `http://localhost:8000`. The site uses native ES modules and hash-based nav
 npm run check
 ```
 
-Optional browser regression test: install Playwright as a development dependency and its Chromium browser, then serve the site and run `SABIL_URL=http://localhost:8000 node tests/browser-check.mjs`. The test checks navigation, progress, guides, glossary, theme and offline behavior; it writes review screenshots to `docs/`. For the v1-to-v2 migration run `node tests/upgrade-check.mjs`; bump the service worker cache version with every asset or lesson update to ensure returning offline learners receive corrections. Set `CHROME_PATH` to use an existing compatible browser.
+Optional browser regression test: install Playwright as a development dependency and its Chromium browser, then serve the site and run `SABIL_URL=http://localhost:8000 node tests/browser-check.mjs`. The test checks navigation, progress, guides, glossary, theme and offline behavior; it writes review screenshots to `docs/`. For the v2-to-v3 migration run `node tests/upgrade-check.mjs`; bump the service worker cache version with every asset or lesson update to ensure returning offline learners receive corrections. Set `CHROME_PATH` to use an existing compatible browser.
 
 ## Sources and corrections
 

@@ -211,3 +211,17 @@ svg,img{display:block;max-width:100%}svg{flex:none}
 @media(max-width:360px){.shell,.site-footer{width:calc(100% - 28px)}.page-head h1,.reader-header h1{font-size:31px}.next-actions{gap:11px}.read-next{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.site-header,.site-footer,.button,.step-controls,.theme-toggle{display:none}#content{margin:0}.shell{width:100%}body{background:white;color:black}.reader,.guide-content{max-width:none}.page-head,.reader-header{padding:0}.step-panel{break-inside:avoid}}
+
+/* Guide illustrations are larger, bespoke educational diagrams rather than pictograms. */
+.step-panel.illustrated{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:26px;align-items:center;padding:24px 0 22px;min-height:0}
+.step-image.detailed{display:flex;flex-direction:column;margin:0;justify-content:space-between;width:100%;height:auto;min-height:0;background:#f1f5f7;border:1px solid #d5e0e7;border-radius:7px;overflow:hidden}
+.step-image.detailed svg{width:100%;height:auto;max-height:310px;padding:8px 6px 0}
+.step-image.detailed figcaption{color:#486175;background:#f9fbfc;border-top:1px solid #d5e0e7;padding:9px 14px;font-size:12px;font-weight:700;line-height:1.4}
+[data-theme="dark"] .step-image.detailed{border-color:#465569;background:#e7eef3}
+[data-theme="dark"] .step-image.detailed figcaption{background:#cedce6;border-color:#c3d3df;color:#273e51}
+.step-panel.illustrated .step-content h2{font-size:26px;line-height:1.23}
+.step-panel.illustrated .step-content p:not(.eyebrow){line-height:1.68}
+@media(max-width:800px){.step-panel.illustrated{grid-template-columns:1fr;gap:17px;padding:17px 0 20px}.step-image.detailed svg{max-height:227px;padding:6px 6px 0}.step-panel.illustrated .step-content h2{font-size:23px}}
+
+#guide-step{scroll-margin-top:24px}#step-heading:focus{outline:none}
+@media(max-width:800px){#guide-step{scroll-margin-top:70px}}
