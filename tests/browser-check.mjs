@@ -13,7 +13,7 @@ const ctx=await browser.newContext({viewport:{width:1440,height:1000},locale:'en
 const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
 const path=hash=>base+hash;
 await p.goto(path('/#home'));
-await p.getByRole('heading',{name:'A path to understanding.'}).waitFor();
+await p.getByRole('heading',{name:'Your first steps.'}).waitFor();
 await p.evaluate(()=>document.fonts.ready);
 await p.screenshot({path:'docs/desktop.png',fullPage:true});
 await p.getByRole('link',{name:'Begin learning'}).click();
@@ -44,10 +44,11 @@ await p.goto(path('/#glossary'));await p.locator('#term-search').waitFor();await
 await p.locator('#term-search').fill('zzzz');assert.match(await p.locator('#terms').innerText(),/No matching/);
 await p.goto(path('/#about'));await p.getByRole('button',{name:'Clear my reading progress'}).waitFor();p.once('dialog',dialog=>dialog.accept());await p.getByRole('button',{name:'Clear my reading progress'}).click();assert.match(await p.locator('#reset-status').innerText(),/cleared/);
 await p.getByRole('button',{name:'Switch to dark theme'}).click();assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');await p.reload();assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+await p.goto(path('/#home'));await p.getByRole('heading',{name:'Your first steps.'}).waitFor();await p.screenshot({path:'docs/dark-desktop.png',fullPage:true});
 await p.getByRole('button',{name:'Switch to light theme'}).click();
 await p.goto(path('/#home'));
 await p.evaluate(async()=>{await navigator.serviceWorker.ready; if(!navigator.serviceWorker.controller) await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));});
-await ctx.setOffline(true);await p.reload();await p.getByRole('heading',{name:'A path to understanding.'}).waitFor();await p.getByRole('link',{name:'Begin learning'}).click();await p.getByRole('heading',{name:'Begin with a sincere intention'}).waitFor();await ctx.setOffline(false);
+await ctx.setOffline(true);await p.reload();await p.getByRole('heading',{name:'Your first steps.'}).waitFor();await p.getByRole('link',{name:'Begin learning'}).click();await p.getByRole('heading',{name:'Begin with a sincere intention'}).waitFor();await ctx.setOffline(false);
 const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,colorScheme:'light'});const m=await mobile.newPage();m.on('pageerror',e=>errors.push(e.message));
 for(const route of ['home','journey','day/1','guides','guide/wudu','guide/salah','duas','glossary','about']){
  await m.goto(path('/#'+route));await m.waitForTimeout(130);await m.locator('main h1').waitFor();await m.evaluate(()=>document.fonts.ready);assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' horizontal overflow');
