@@ -225,3 +225,50 @@ svg,img{display:block;max-width:100%}svg{flex:none}
 
 #guide-step{scroll-margin-top:24px}#step-heading:focus{outline:none}
 @media(max-width:800px){#guide-step{scroll-margin-top:70px}}
+
+/* Practice, pronunciation and FAQ: a single quiet, accessible learning flow. */
+.learning-tools{margin:20px 0;border-top:1px solid var(--line);padding-top:16px}
+.learning-tools h3{font-size:15px;margin:0 0 8px}
+.learning-tools a{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px;font-weight:700;color:var(--blue)}
+.practice-link{margin:18px 0}
+#practice-live{scroll-margin-top:24px}
+.practice-meter,.pronunciation-picker{display:grid;gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+.practice-meter label,.pronunciation-picker label{font-size:13px;font-weight:700;color:var(--muted)}
+.practice-meter select,.pronunciation-picker select{width:100%;max-width:100%;min-width:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;font:inherit;padding:12px 10px}
+.practice-meter .progress-track{margin:4px 0}
+.practice-words{padding-top:12px}
+.practice-words>h2,.self-record h2{font-size:23px}
+.phrase-block{padding:20px 0;border-bottom:1px solid var(--line)}
+.phrase-block h3{font-size:16px;margin:0 0 10px}
+.phrase-block .arabic{font-size:clamp(25px,4vw,33px);text-align:right;line-height:1.8;overflow-wrap:break-word;margin:12px 0}
+.phrase-block .latin{font-size:15px;line-height:1.6}
+.phrase-block .meaning{font-size:15px;line-height:1.6}
+.audio-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.audio-actions .button{font-size:13px;min-height:40px;padding:8px 14px}
+.audio-status:empty,.record-status:empty{display:none}
+.phrase-ref{font-size:12px;color:var(--muted);line-height:1.75}
+.phrase-ref a{color:var(--blue)}
+.practice-navigation{display:flex;justify-content:space-between;gap:12px;margin:20px 0}
+.quran-practice,.self-record,.practice-done{padding:18px 0;border-top:1px solid var(--line)}
+.quran-practice .button{margin:6px 6px 4px 0}
+.self-record audio{width:100%;max-width:420px;display:block;margin-top:10px}
+.self-record audio[hidden]{display:none}
+.faq-row{border-bottom:1px solid var(--line)}
+.faq-row summary{cursor:pointer;padding:17px 0;font-weight:700;line-height:1.5;display:list-item}
+.faq-row summary::marker{color:var(--blue)}
+.faq-answer{padding:0 0 19px 17px;font-size:15px;line-height:1.65}
+.dua-practice{display:block;margin-top:12px}
+#practice-heading:focus{outline:none}
+@media(max-width:800px){#practice-live{scroll-margin-top:70px}.practice-navigation .button{padding:10px 14px}.phrase-block .arabic{font-size:27px}.practice-meter select{font-size:14px}}
+/* Keep the controls in view before long recitations, and the phrase grouped. */
+#practice-live .practice-navigation{margin:14px 0 0}
+#practice-live .step-panel.illustrated{padding:16px 0;gap:20px}
+.practice-words>h2{font-size:20px;margin:5px 0 8px}
+.phrase-block{max-width:640px;padding:14px 0}
+.phrase-block .arabic{margin:8px 0;text-align:start}
+.phrase-block .latin,.phrase-block .meaning{margin:7px 0}
+@media(max-width:800px){#practice-live .step-image.detailed svg{max-height:168px}#practice-live .step-panel.illustrated{gap:10px;padding:12px 0}.practice-words{padding-top:4px}.practice-meter{padding:10px 0}}
+#update-notice{position:fixed;bottom:16px;right:16px;z-index:20;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:10px 12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 3px 18px var(--shadow);border-radius:5px;font-size:13px}
+#update-notice .button{padding:8px 10px;min-height:36px;font-size:12px}
+.update-dismiss{font-size:20px;color:var(--muted);width:24px;flex:none}
+@media(max-width:800px){#update-notice{bottom:74px;right:12px;left:12px;max-width:none}}

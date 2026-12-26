@@ -14,6 +14,9 @@ A path to understanding. Sabil is a free, mobile-first companion for people lear
 
 - A 30-day learning path: belief, purification, salah, Qur’an, daily life and sustainable learning.
 - Four illustrated, step-by-step guides: shahada, wudu, salah and Qur’an reading.
+- [Guided salah practice](docs/salah-practice.png): a 17-step introductory two-unit Fajr learning sequence with postures, common phrases, meanings, and references.
+- [Listen and repeat](docs/pronunciation.png): optional on-device Arabic speech for non-Qur’anic prayer phrases, human recitation links for Qur’anic duas, and optional microphone playback that stays in memory. No generated Qur’an recitation, grading, API keys or audio uploads.
+- [Beginner FAQ](docs/faq.png): nine searchable, sourced questions.
 - Seven short duas and remembrances with Arabic, approximate transliteration, English meanings and reference links.
 - A searchable glossary, light/dark theme and private local reading progress.
 - Installable, offline-friendly static web app; no login, backend, analytics, paid API or ChatGPT subscription required.
@@ -41,7 +44,7 @@ Open `http://localhost:8000`. The site uses native ES modules and hash-based nav
 npm run check
 ```
 
-Optional browser regression test: install Playwright as a development dependency and its Chromium browser, then serve the site and run `SABIL_URL=http://localhost:8000 node tests/browser-check.mjs`. The test checks navigation, progress, guides, glossary, theme and offline behavior; it writes review screenshots to `docs/`. For the v3-to-v4 migration run `node tests/upgrade-check.mjs`; bump the service worker cache version with every asset or lesson update to ensure returning offline learners receive corrections. Set `CHROME_PATH` to use an existing compatible browser.
+Optional browser regression test: install Playwright as a development dependency and its Chromium browser, then serve the site and run `SABIL_URL=http://localhost:8000 node tests/browser-check.mjs`. The test checks navigation, progress, guides, glossary, theme and offline behavior; it writes review screenshots to `docs/`. For the v4-to-v5 migration run `node tests/upgrade-check.mjs`; bump the service worker cache version with every asset or lesson update to ensure returning offline learners receive corrections. Set `CHROME_PATH` to use an existing compatible browser. Run `node tests/practice-check.mjs` for the new practice flow, local-speech fallback, mock microphone playback, FAQ and responsive/offline checks.
 
 ## Sources and corrections
 
