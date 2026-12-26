@@ -123,18 +123,35 @@ const wudu={
    path('M322 246L291 180 255 151 259 123Q261 116 254 113L246 114 235 139 230 115Q229 107 221 107L215 114 216 143 210 123Q208 115 201 119L198 127 204 162 230 184 254 250Z',P.skin)+
    path('M322 246 292 185 252 201 264 250Z',P.clothLight)+
    line('M163 91q25-9 53 0','#c4967c',1.5)+drop(141,77,.5)+drop(239,78,.48)+drop(188,145,.65)+drop(168,176,.41)+drop(218,170,.48)+drop(130,196,.55)+drop(249,195,.56)),
- arms:()=>svg('One arm is washed from the hand through the elbow', 
-   // Main arm, sleeve pulled back, and hands.
-   path('M17 65L81 76 133 118 180 121 266 116 284 105 300 107 306 115 300 120 317 121Q327 122 325 129L318 133 301 132 315 137Q325 141 320 147L311 150 296 145 305 152Q306 159 298 161L280 153 261 154 174 157Q139 159 122 142L68 111 17 108Z',P.skin)+
-   path('M17 59l78 15 33 28-28 35-33-22-50-6Z',P.cloth)+
-   line('M96 76l-18 37M122 101q-11 12-21 35','#506e84',1.6)+
-   path('M365 210L296 181 230 153 211 142 186 139 163 146Q156 151 163 158L188 161 173 170Q166 176 173 182L198 180 215 177 228 183 287 211 365 246Z',P.skin)+
-   path('M365 207l-65-27-19 39 84 34Z',P.clothLight)+
-   line('M197 151q18 10 24 13',P.skinShade,1.6)+
-   // dashed highlight of elbow area (not a legal ruling beyond text).
-   line('M125 109Q146 104 161 116 173 131 161 150','#4f91c6',2,'stroke-dasharray="5 4"')+
-   drop(165,91,.60)+drop(207,94,.57)+drop(247,94,.45)+drop(185,184,.45)+
-   annotation('Include the elbow',72,43,'M160 48 143 111')),
+ arms:()=>svg('A person at a washbasin washing one forearm, including the elbow',
+   // A complete head-and-shoulders view gives both arms a clear origin.
+   path('M107 218Q101 190 105 143L109 111Q114 88 148 79L162 69H210L226 80Q255 89 262 115L264 218Z',P.cloth)+
+   path('M162 66V80Q186 96 210 80V66Z',P.skin)+
+   path('M155 42Q156 17 186 16Q215 16 218 43L215 61Q209 77 186 78Q164 77 158 61Z',P.skin)+
+   path('M155 45Q148 25 164 15Q184 5 206 16Q220 25 218 45L210 39Q187 28 161 43Z','#364a5d')+
+   path('M152 81Q167 91 185 94Q205 93 221 81','none','#526b80',1.8)+
+   line('M185 97V126M137 104q-8 36-5 73M231 119q8 30 3 63','#658197',1.5)+
+   // Washed arm: rolled sleeve on the upper arm, visible rounded elbow,
+   // extended forearm and a relaxed hand. No detached sleeve ends.
+   path('M117 94Q100 101 94 124L84 147Q78 159 86 167 94 175 105 172L130 163 164 153 181 146 192 150 205 147 220 144Q226 141 223 137L217 136 204 139 221 131Q226 127 221 124L215 125 201 131 216 120Q220 115 215 112L210 114 193 126 200 117Q202 111 197 109L192 112 181 126 168 131 164 131 113 137 125 113Z',P.skin)+
+   path('M117 94Q99 96 92 116L86 133Q96 142 111 141L125 117Q134 103 117 94Z',P.clothLight)+
+   path('M87 127Q96 136 114 135L111 142Q98 146 85 136Z','#718da1')+
+   line('M104 145q-9 10-6 18M177 131q10 7 17 7M199 135l9-4',P.skinShade,1.4)+
+   // Other shoulder, elbow and forearm bend naturally across the body.
+   path('M247 93Q263 100 268 122L278 170Q281 185 272 191 264 198 253 192L210 176 168 158 153 155 139 160 125 163Q119 164 116 160Q114 156 120 153L137 146 119 147Q113 146 113 141Q115 137 121 137L142 136 134 131Q129 128 131 124Q133 120 139 123L154 129 166 137 211 151 251 163 239 124Z',P.skin)+
+   path('M246 93Q264 97 270 120L278 161Q269 167 249 166L235 127Q231 107 246 93Z',P.clothLight)+
+   path('M247 158Q262 162 276 155L278 165Q266 172 250 169Z','#718da1')+
+   line('M263 176q-3 7-10 9M148 135q10 5 17 13M151 145l-12 6',P.skinShade,1.4)+
+   // Water drops and a restrained visual cue identify the exposed elbow.
+   line('M105 141Q88 146 88 158 90 168 106 171',P.water,2.1,'stroke-dasharray="4 4"')+
+   drop(105,181,.63)+drop(148,174,.50)+drop(181,183,.55)+drop(217,156,.45)+
+   annotation('Include the elbow',20,72,'M89 79 95 137')+
+   // The basin closes the scene at the bottom instead of abruptly cutting
+   // floating limbs at the left and right edges.
+   path('M65 209H316L326 224H54Z','#d6e0e6','#8ca3b3',1.7)+
+   ellipse(190,222,96,10,'#b4cedc','#8ca3b3',1.5)+
+   path('M54 224H326L301 247Q294 252 278 252H102Q86 252 79 246Z','#beced7','#8ca3b3',1.7)+
+   line('M81 239Q190 249 299 239','#e7eff4',1.6)),
  head:()=>svg('Wet hands wiping the head', 
    path('M112 251Q112 207 151 188L156 164 210 164 216 189Q263 205 273 251Z',P.cloth)+
    path('M155 157v32q27 16 58-1v-29Z',P.skin)+

@@ -1,5 +1,5 @@
 // Static assets only. No analytics, no external network caching.
-const CACHE='sabil-v3-20261226';
+const CACHE='sabil-v4-20261226';
 const ASSETS=['./','./index.html','./style.css','./app.js','./data.js','./illustrations.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/fonts/DMSans_400Regular.ttf','./assets/fonts/DMSans_700Bold.ttf','./assets/fonts/NotoNaskhArabic-Regular.ttf'];
 const scope=new URL(self.registration.scope);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
